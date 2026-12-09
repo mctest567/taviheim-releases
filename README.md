@@ -88,6 +88,13 @@ Taviheim displays the official WhatsApp Web site using the Qt WebEngine supplied
 
 Taviheim is an unofficial third-party project. It is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta. WhatsApp Web remains subject to WhatsApp's own privacy practices and terms.
 
+## Development note
+
+Taviheim was developed with AI-assisted programming, iterative testing, and
+human review. It remains an experimental third-party wrapper. Users should
+report reproducible problems through the project issue tracker with the Linux
+distribution, desktop session, package format, and Taviheim version.
+
 ## Latest release: 0.1.22
 
 The [v0.1.22 release](https://github.com/mctest567/taviheim-releases/releases/tag/v0.1.22) currently includes:
