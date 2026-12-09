@@ -2,7 +2,7 @@
 
 **A Linux desktop wrapper for running WhatsApp Web.**
 
-This repository is the public distribution channel for Taviheim. It contains release downloads, checksums, installation guidance, and the corresponding source archive without exposing the private development repository and its working history.
+This repository is the public distribution channel for Taviheim. It contains release downloads, checksums, installation guidance, and the corresponding source archive. The release page is the canonical download location; development work remains separate.
 
 Taviheim opens the official WhatsApp Web service in a compact Linux desktop window. It adds system-tray controls, notifications, native file handling, screenshots, privacy controls, a screen lock, gaming-aware quiet behavior, and configurable graphics settings. It does not implement WhatsApp's messaging APIs, automate sign-in, or ask for a WhatsApp password. Sign in by scanning the QR code shown by WhatsApp Web.
 
@@ -104,7 +104,9 @@ The [v0.1.22 release](https://github.com/mctest567/taviheim-releases/releases/ta
 - Source archive: `taviheim-0.1.22.tar.gz`
 - `SHA256SUMS`
 
-The Fedora RPM, Arch package, and Flatpak are also published in the original project release while this public distribution repository is being expanded.
+This public release currently provides Debian/Ubuntu, AppImage, and source downloads. RPM, Arch, and Flatpak builds will be added here when their release artifacts have been rebuilt and verified against the same source revision. Do not use an unreleased or development build as a substitute for these packages.
+
+For problems with a published build, use the [public issue tracker](https://github.com/mctest567/taviheim-releases/issues). Include the Taviheim version, package format, Linux distribution and version, desktop session, graphics mode, and a short reproduction.
 
 ### Debian/Ubuntu
 
@@ -126,3 +128,4 @@ The AppImage carries the Taviheim launcher and assets; Qt WebEngine and Python r
 ## Licensing and notices
 
 Taviheim is licensed under GPL-3.0. The source archive corresponding to each release is provided with the release. Qt WebEngine, Chromium, and other dependencies remain under their respective upstream licenses. See `LICENSE` and `NOTICE` for details.
+
