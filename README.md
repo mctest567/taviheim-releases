@@ -8,14 +8,14 @@ Taviheim is an independent third-party project. It is not affiliated with, endor
 
 Download **Taviheim 0.1.22** from the [GitHub release](https://github.com/mctest567/taviheim-releases/releases/tag/v0.1.22).
 
-Available formats:
+Currently published in this release repository:
 
 - Debian/Ubuntu: `taviheim_0.1.22-1_all.deb`
-- Fedora/RPM: `taviheim-0.1.22-1.noarch.rpm`
-- Arch Linux: `taviheim-0.1.22-1-any.pkg.tar.zst`
-- Flatpak: `taviheim-0.1.22-1-x86_64.flatpak`
 - AppImage: `taviheim-0.1.22-x86_64.AppImage`
 - Source archive: `taviheim-0.1.22.tar.gz`
+
+The Fedora RPM, Arch package, and Flatpak remain available from the original
+project release while this public distribution repository is being expanded.
 
 ## Debian/Ubuntu installation
 
