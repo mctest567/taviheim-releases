@@ -4,7 +4,7 @@
 
 Security reports are currently accepted for the latest published Taviheim release:
 
-- [Taviheim v0.1.22](https://github.com/mctest567/taviheim-releases/releases/tag/v0.1.22)
+- [Latest Taviheim release](https://github.com/mctest567/taviheim-releases/releases/latest)
 
 Older builds may contain known or undiscovered issues. Update to the latest release before reporting a problem when possible.
 

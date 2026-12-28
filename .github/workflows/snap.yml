@@ -1,9 +1,16 @@
 name: Test and package Taviheim Snap
 on:
-  push:
-    branches: [main]
-    paths: ['snap/**']
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag with a published application source archive
+        required: true
+        default: v0.1.23
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  GH_REPO: ${{ github.repository }}
 permissions:
   contents: read
 jobs:
@@ -15,8 +22,15 @@ jobs:
           persist-credentials: false
       - name: Prepare source
         run: |
-          echo '03eb03a134d9ca1f070f50c161f4defb0998d964046004f23a0c7457cee83808  sources/taviheim-0.1.23.tar.gz' | sha256sum -c -
-          tar xzf sources/taviheim-0.1.23.tar.gz --strip-components=1
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          archive="taviheim-${TAG#v}.tar.gz"
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$archive" -o "$archive"
+          curl -fsSL --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/SHA256SUMS" -o SHA256SUMS
+          awk -v file="$archive" '$2 == file {print}' SHA256SUMS | sha256sum --check -
+          tar xzf "$archive" --strip-components=1
+          version=$(awk '/^Version:/ {print $2}' packaging/control)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ && "v${version%-*}" == "$TAG" ]]
+          sed -i "s/^version:.*/version: '$version'/" snap/snapcraft.yaml
           mkdir -p snap/gui
           cp packaging/icons/hicolor/256x256/apps/io.github.mctest567.taviheim.png snap/gui/icon.png
           sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' packaging/io.github.mctest567.taviheim.desktop > snap/gui/taviheim.desktop
@@ -57,5 +71,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          sha256sum *.snap > SHA256SUMS.snap
-          gh release upload v0.1.23 taviheim*.snap SHA256SUMS.snap --clobber
+          sha256sum taviheim*.snap > SHA256SUMS.snap
+          gh release upload "$TAG" taviheim*.snap SHA256SUMS.snap --clobber
