@@ -1,0 +1,23 @@
+name: Publish installation-tested Snap
+on:
+  push:
+    paths: ['.github/workflows/publish-tested-snap.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: snap
+          github-token: ${{ github.token }}
+          run-id: 52315231896
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download v0.1.23 -p SHA256SUMS.snap
+          sha256sum --check SHA256SUMS.snap
+          gh release upload v0.1.23 taviheim*.snap --clobber

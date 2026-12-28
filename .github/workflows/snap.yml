@@ -2,7 +2,7 @@ name: Test and package Taviheim Snap
 on:
   push:
     branches: [main]
-    paths: ['snap/**', '.github/workflows/snap.yml']
+    paths: ['snap/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -58,4 +58,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum *.snap > SHA256SUMS.snap
-          gh release upload v0.1.23 *.snap SHA256SUMS.snap --clobber
+          gh release upload v0.1.23 taviheim*.snap SHA256SUMS.snap --clobber
