@@ -1,0 +1,170 @@
+name: Publish Taviheim 0.1.24
+on:
+  push:
+    branches: [main]
+    paths: ['sources/taviheim-0.1.24.tar.gz']
+permissions:
+  contents: read
+env:
+  TAG: v0.1.24
+jobs:
+  regression:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          echo '726a629394ae8068aaf2e6326dd17e469313d8910b399ca552b525e649f81308  sources/taviheim-0.1.24.tar.gz' | sha256sum -c -
+          tar xzf sources/taviheim-0.1.24.tar.gz --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install Qt and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libnss3 libasound2t64 libxcomposite1 libxdamage1 libxrandr2 libxtst6 libxkbcommon-x11-0 libxcb-cursor0
+          python -m pip install --only-binary=:all: 'PySide6==6.11.1' 'cryptography==50.0.2' 'SecretStorage==3.5.0'
+      - name: Run regression suite
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+  snap:
+    needs: regression
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          echo '726a629394ae8068aaf2e6326dd17e469313d8910b399ca552b525e649f81308  sources/taviheim-0.1.24.tar.gz' | sha256sum -c -
+          tar xzf sources/taviheim-0.1.24.tar.gz --strip-components=1
+          mkdir -p snap/gui
+          cp packaging/icons/hicolor/256x256/apps/io.github.mctest567.taviheim.png snap/gui/icon.png
+          sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' packaging/io.github.mctest567.taviheim.desktop > snap/gui/taviheim.desktop
+      - uses: snapcore/action-build@v1
+        id: build
+      - name: Verify installation
+        run: |
+          sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
+          snap list taviheim
+          test -x /snap/taviheim/current/bin/taviheim
+          test -f /snap/taviheim/current/lib/taviheim.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snap
+          path: "*.snap"
+  linux-packages:
+    needs: regression
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          echo '726a629394ae8068aaf2e6326dd17e469313d8910b399ca552b525e649f81308  sources/taviheim-0.1.24.tar.gz' | sha256sum -c -
+          tar xzf sources/taviheim-0.1.24.tar.gz --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Check release version
+        id: version
+        run: |
+          version=$(awk '/^Version:/ {print $2}' packaging/control)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]] || exit 1
+          tag="v${version%-*}"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "$tag" ]]; then exit 1; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "release=$version" >> "$GITHUB_OUTPUT"
+          echo "version=${version%-*}" >> "$GITHUB_OUTPUT"
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y dpkg-dev rpm makepkg pacman-package-manager fakeroot libarchive-tools flatpak flatpak-builder zstd libnotify-bin
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive flathub org.gnome.Platform//51 org.gnome.Sdk//51
+      - name: Download Flatpak Python wheels
+        run: |
+          python -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/wheels" \
+            'PySide6==6.11.1' 'cryptography==50.0.2' 'SecretStorage==3.5.0'
+      - name: Build release files
+        run: |
+          ./scripts/build-deb.sh
+          cp sources/*.tar.gz outputs/
+          mkdir -p "$RUNNER_TEMP/rpmbuild/SOURCES"
+          cp outputs/taviheim-${{ steps.version.outputs.version }}.tar.gz "$RUNNER_TEMP/rpmbuild/SOURCES/"
+          rpmbuild -bb --define "_topdir $RUNNER_TEMP/rpmbuild" packaging/rpm/taviheim.spec
+          cp "$RUNNER_TEMP"/rpmbuild/RPMS/noarch/*.rpm outputs/
+          docker run --rm -v "$PWD:/source:ro" -v "$PWD/outputs:/output" archlinux:latest bash -euc '
+            pacman -Syu --noconfirm --needed archlinux-keyring base-devel
+            useradd --create-home builder
+            mkdir /build
+            cp /source/outputs/taviheim-${{ steps.version.outputs.version }}.tar.gz /build/
+            cp /source/packaging/arch/PKGBUILD /build/
+            chown -R builder:builder /build /home/builder
+            runuser -u builder -- bash -euc "cd /build && makepkg --nodeps --noconfirm --force"
+            cp /build/*.pkg.tar.zst /output/
+          '
+          packaging/flatpak/build.sh "$RUNNER_TEMP/wheels"
+          curl -L --fail --retry 3 -o "$RUNNER_TEMP/appimagetool" \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          APPIMAGETOOL="$RUNNER_TEMP/appimagetool" packaging/appimage/build.sh
+          cd outputs
+          sha256sum taviheim_${{ steps.version.outputs.release }}_all.deb \
+            taviheim-${{ steps.version.outputs.release }}.noarch.rpm \
+            taviheim-${{ steps.version.outputs.release }}-any.pkg.tar.zst \
+            taviheim-${{ steps.version.outputs.release }}-x86_64.flatpak \
+            taviheim-${{ steps.version.outputs.version }}.tar.gz \
+            taviheim-${{ steps.version.outputs.version }}-x86_64.AppImage > SHA256SUMS
+      - name: Verify Fedora RPM installation
+        run: |
+          docker run --rm -v "$PWD/outputs:/outputs:ro" fedora:latest bash -euc '
+            rpm -qpl /outputs/taviheim-${{ steps.version.outputs.release }}.noarch.rpm
+            dnf -y --setopt=tsflags= install /outputs/taviheim-${{ steps.version.outputs.release }}.noarch.rpm
+            rpm -q --qf "%{NAME} %{VERSION}-%{RELEASE} %{ARCH}\n" taviheim
+            rpm -V taviheim || { echo "RPM file verification failed"; rpm -Vv taviheim || true; exit 1; }
+            test -x /usr/bin/whatsapp-chromium
+            test -x /usr/bin/taviheim || { echo "Installed launcher is missing or not executable"; exit 1; }
+            test -f /usr/share/doc/taviheim/docs/compatibility.md || { echo "Compatibility guide is missing from the RPM"; exit 1; }
+            test -f /usr/share/doc/taviheim/docs/encrypted-messages.md || { echo "Encryption guide is missing from the RPM"; exit 1; }
+          '
+      - name: Verify Arch package installation
+        run: |
+          docker run --rm -v "$PWD/outputs:/outputs:ro" archlinux:latest bash -euc '
+            pacman -Syu --noconfirm --needed archlinux-keyring python python-cryptography \
+              python-secretstorage pyside6 qt6-webengine libnotify polkit
+            pacman -U --noconfirm /outputs/taviheim-${{ steps.version.outputs.release }}-any.pkg.tar.zst
+            pacman -Ql taviheim
+            test -x /usr/bin/whatsapp-chromium
+            test -x /usr/bin/taviheim || { echo "Installed launcher is missing or not executable"; exit 1; }
+            pacman -Ql taviheim | grep -Fq /usr/share/doc/taviheim/docs/compatibility.md || { echo "Compatibility guide is missing from the Arch package"; exit 1; }
+            pacman -Ql taviheim | grep -Fq /usr/share/doc/taviheim/docs/encrypted-messages.md || { echo "Encryption guide is missing from the Arch package"; exit 1; }
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: outputs/*
+          retention-days: 2
+  publish:
+    needs: [linux-packages, snap]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum -c SHA256SUMS
+          sha256sum taviheim_0.1.24-1_amd64.snap > SHA256SUMS.snap
+          mapfile -t files < <(awk '{print $2}' SHA256SUMS SHA256SUMS.snap)
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Taviheim $TAG" --notes "New Taviheim artwork and a custom tray icon picker. See the [user guide](https://github.com/mctest567/taviheim-releases/blob/main/docs/user-guide.md). Snap is experimental." "${files[@]}" SHA256SUMS SHA256SUMS.snap
+          gh release view "$TAG" --json assets --jq '.assets[] | [.name,.size,.state] | @tsv'
+          gh release download "$TAG" -D verified
+          cd verified
+          sha256sum -c SHA256SUMS
+          sha256sum -c SHA256SUMS.snap
