@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec "$SNAP/bin/python3" "$SNAP/lib/taviheim.py" "$@"

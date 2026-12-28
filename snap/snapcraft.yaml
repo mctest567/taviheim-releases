@@ -1,0 +1,27 @@
+name: taviheim
+version: '0.1.23-1'
+base: core24
+summary: Unofficial Linux desktop wrapper for WhatsApp Web
+description: |
+  Run WhatsApp Web in a dedicated window with notification controls,
+  chat screenshots and configurable graphics settings.
+grade: devel
+confinement: strict
+license: GPL-3.0-only
+apps:
+  taviheim:
+    command: bin/taviheim
+    extensions: [gnome]
+    plugs: [network, audio-playback, audio-record, camera, home, browser-support, password-manager-service]
+parts:
+  taviheim:
+    plugin: python
+    source: .
+    python-packages: [PySide6==6.11.1, cryptography==50.0.2, SecretStorage==3.5.0]
+    stage-packages: [libnss3, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-keysyms1, libxcb-shape0, libxcb-xinerama0, libxcb-render-util0, libasound2t64, libxtst6, libnotify-bin, libxcomposite1, libxdamage1, libxrandr2]
+    override-build: |
+      craftctl default
+      install -Dm644 src/whatsapp_chromium.py "$CRAFT_PART_INSTALL/lib/taviheim.py"
+      install -Dm755 snap/launcher "$CRAFT_PART_INSTALL/bin/taviheim"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/licenses/taviheim/LICENSE"
+      install -Dm644 packaging/NOTICE "$CRAFT_PART_INSTALL/share/licenses/taviheim/NOTICE"

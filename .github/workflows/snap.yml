@@ -1,0 +1,61 @@
+name: Test and package Taviheim Snap
+on:
+  push:
+    branches: [main]
+    paths: ['snap/**', '.github/workflows/snap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snap:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare source
+        run: |
+          echo '03eb03a134d9ca1f070f50c161f4defb0998d964046004f23a0c7457cee83808  sources/taviheim-0.1.23.tar.gz' | sha256sum -c -
+          tar xzf sources/taviheim-0.1.23.tar.gz --strip-components=1
+          mkdir -p snap/gui
+          cp packaging/icons/hicolor/256x256/apps/io.github.mctest567.taviheim.png snap/gui/icon.png
+          sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' packaging/io.github.mctest567.taviheim.desktop > snap/gui/taviheim.desktop
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install Qt and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libnss3 libasound2t64 libxcomposite1 libxdamage1 libxrandr2 libxtst6 libxkbcommon-x11-0 libxcb-cursor0
+          python -m pip install --only-binary=:all: 'PySide6==6.11.1' 'cryptography==50.0.2' 'SecretStorage==3.5.0'
+      - name: Run regression suite
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+      - uses: snapcore/action-build@v1
+        id: build
+      - name: Verify installation
+        run: |
+          sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
+          snap list taviheim
+          test -x /snap/taviheim/current/bin/taviheim
+          test -f /snap/taviheim/current/lib/taviheim.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snap
+          path: "*.snap"
+  publish:
+    runs-on: ubuntu-24.04
+    needs: snap
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: snap
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum *.snap > SHA256SUMS.snap
+          gh release upload v0.1.23 *.snap SHA256SUMS.snap --clobber
