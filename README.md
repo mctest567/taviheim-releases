@@ -1,5 +1,7 @@
 # Taviheim releases
 
+[Latest downloads](https://github.com/mctest567/taviheim-releases/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/mctest567/taviheim-releases/issues)
+
 **A Linux desktop wrapper for running WhatsApp Web.**
 
 This repository is the public distribution channel for Taviheim. It contains release downloads, checksums, installation guidance, and the corresponding source archive. The release page is the canonical download location; development work remains separate.
@@ -95,35 +97,28 @@ human review. It remains an experimental third-party wrapper. Users should
 report reproducible problems through the project issue tracker with the Linux
 distribution, desktop session, package format, and Taviheim version.
 
-## Latest release: 0.1.22
+## Installation
 
-The [v0.1.22 release](https://github.com/mctest567/taviheim-releases/releases/tag/v0.1.22) currently includes:
+[Download the latest release](https://github.com/mctest567/taviheim-releases/releases/latest). Version 0.1.23 fixes Steam game detection so a configured ID of `123` no longer matches `1234`.
 
-- Debian/Ubuntu: `taviheim_0.1.22-1_all.deb`
-- AppImage: `taviheim-0.1.22-x86_64.AppImage`
-- Source archive: `taviheim-0.1.22.tar.gz`
-- `SHA256SUMS`
+Choose one package and run its command from the download directory.
 
-This public release currently provides Debian/Ubuntu, AppImage, and source downloads. RPM, Arch, and Flatpak builds will be added here when their release artifacts have been rebuilt and verified against the same source revision. Do not use an unreleased or development build as a substitute for these packages.
+| Package | Command |
+| --- | --- |
+| [Debian / Ubuntu](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim_0.1.23-1_all.deb) | `sudo apt install ./taviheim_0.1.23-1_all.deb` |
+| [Fedora](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1.noarch.rpm) | `sudo dnf install ./taviheim-0.1.23-1.noarch.rpm` |
+| [Arch Linux](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1-any.pkg.tar.zst) | `sudo pacman -U ./taviheim-0.1.23-1-any.pkg.tar.zst` |
+| [Flatpak (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1-x86_64.flatpak) | `flatpak install --user ./taviheim-0.1.23-1-x86_64.flatpak` |
+| [AppImage (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-x86_64.AppImage) | `chmod +x ./taviheim-0.1.23-x86_64.AppImage` |
+| [Snap (experimental)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim_0.1.23-1_amd64.snap) | `sudo snap install --dangerous ./taviheim_0.1.23-1_amd64.snap` |
 
-For problems with a published build, use the [public issue tracker](https://github.com/mctest567/taviheim-releases/issues). Include the Taviheim version, package format, Linux distribution and version, desktop session, graphics mode, and a short reproduction.
+Run the AppImage with `./taviheim-0.1.23-x86_64.AppImage` after making it executable. It requires system Python and Qt WebEngine. Launch Flatpak with `flatpak run io.github.mctest567.taviheim`.
 
-### Debian/Ubuntu
+The experimental Snap is a local installation. The `--dangerous` flag allows installation without a Snap Store signature. Desktop integration may be limited by confinement. Verify it with `sha256sum -c SHA256SUMS.snap`.
 
-```bash
-wget https://github.com/mctest567/taviheim-releases/releases/download/v0.1.22/taviheim_0.1.22-1_all.deb
-sudo apt install ./taviheim_0.1.22-1_all.deb
-```
+Download [SHA256SUMS](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/SHA256SUMS) alongside your package and run `sha256sum --ignore-missing -c SHA256SUMS`. Check for an OK result for your file.
 
-### AppImage
-
-```bash
-wget https://github.com/mctest567/taviheim-releases/releases/download/v0.1.22/taviheim-0.1.22-x86_64.AppImage
-chmod +x taviheim-0.1.22-x86_64.AppImage
-./taviheim-0.1.22-x86_64.AppImage
-```
-
-The AppImage carries the Taviheim launcher and assets; Qt WebEngine and Python remain distribution dependencies. The Debian package or Flatpak is a better fit when you want a more self-contained installation.
+Use [taviheim-0.1.23.tar.gz](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23.tar.gz) for the application source. GitHub’s automatic archives contain the distribution repository.
 
 ## Licensing and notices
 
