@@ -16,6 +16,12 @@ Graphics stability is a specific design goal. Taviheim recommends software rende
 
 These settings are intended to reduce GPU contention and the chance that the wrapper contributes to NVIDIA or other graphics-stack glitches; they cannot guarantee stability for every driver, desktop, game, or Qt WebEngine build.
 
+## User guide
+
+[Read the Taviheim user guide](docs/user-guide.md) for setup, gaming settings, privacy, file transfers and troubleshooting.
+
+**Custom tray icon (v0.1.24)** — Open **Settings → Tray icon → Choose…**, select a local PNG or SVG (up to 2 MiB, 4096 × 4096), check the preview and click **Save**. The launcher and taskbar keep the Taviheim logo. Choose **Reset → Save** to restore the default tray icon.
+
 ## Included features
 
 ### Desktop integration

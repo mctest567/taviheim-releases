@@ -7,7 +7,7 @@ on:
       tag:
         description: Release tag with a published application source archive
         required: true
-        default: v0.1.23
+        default: v0.1.24
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
   GH_REPO: ${{ github.repository }}
