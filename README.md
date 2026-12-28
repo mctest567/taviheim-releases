@@ -105,26 +105,26 @@ distribution, desktop session, package format, and Taviheim version.
 
 ## Installation
 
-[Download the latest release](https://github.com/mctest567/taviheim-releases/releases/latest). Version 0.1.23 fixes Steam game detection so a configured ID of `123` no longer matches `1234`.
+[Download the latest release](https://github.com/mctest567/taviheim-releases/releases/latest). Version 0.1.24 adds Taviheim artwork and a custom tray icon picker with preview and reset.
 
 Choose one package and run its command from the download directory.
 
 | Package | Command |
 | --- | --- |
-| [Debian / Ubuntu](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim_0.1.23-1_all.deb) | `sudo apt install ./taviheim_0.1.23-1_all.deb` |
-| [Fedora](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1.noarch.rpm) | `sudo dnf install ./taviheim-0.1.23-1.noarch.rpm` |
-| [Arch Linux](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1-any.pkg.tar.zst) | `sudo pacman -U ./taviheim-0.1.23-1-any.pkg.tar.zst` |
-| [Flatpak (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-1-x86_64.flatpak) | `flatpak install --user ./taviheim-0.1.23-1-x86_64.flatpak` |
-| [AppImage (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23-x86_64.AppImage) | `chmod +x ./taviheim-0.1.23-x86_64.AppImage` |
-| [Snap (experimental)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim_0.1.23-1_amd64.snap) | `sudo snap install --dangerous ./taviheim_0.1.23-1_amd64.snap` |
+| [Debian / Ubuntu](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim_0.1.24-1_all.deb) | `sudo apt install ./taviheim_0.1.24-1_all.deb` |
+| [Fedora](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim-0.1.24-1.noarch.rpm) | `sudo dnf install ./taviheim-0.1.24-1.noarch.rpm` |
+| [Arch Linux](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim-0.1.24-1-any.pkg.tar.zst) | `sudo pacman -U ./taviheim-0.1.24-1-any.pkg.tar.zst` |
+| [Flatpak (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim-0.1.24-1-x86_64.flatpak) | `flatpak install --user ./taviheim-0.1.24-1-x86_64.flatpak` |
+| [AppImage (x86-64)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim-0.1.24-x86_64.AppImage) | `chmod +x ./taviheim-0.1.24-x86_64.AppImage` |
+| [Snap (experimental)](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim_0.1.24-1_amd64.snap) | `sudo snap install --dangerous ./taviheim_0.1.24-1_amd64.snap` |
 
-Run the AppImage with `./taviheim-0.1.23-x86_64.AppImage` after making it executable. It requires system Python and Qt WebEngine. Launch Flatpak with `flatpak run io.github.mctest567.taviheim`.
+Run the AppImage with `./taviheim-0.1.24-x86_64.AppImage` after making it executable. It requires system Python and Qt WebEngine. Launch Flatpak with `flatpak run io.github.mctest567.taviheim`.
 
 The experimental Snap is a local installation. The `--dangerous` flag allows installation without a Snap Store signature. Desktop integration may be limited by confinement. Verify it with `sha256sum -c SHA256SUMS.snap`.
 
-Download [SHA256SUMS](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/SHA256SUMS) alongside your package and run `sha256sum --ignore-missing -c SHA256SUMS`. Check for an OK result for your file.
+Download [SHA256SUMS](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/SHA256SUMS) alongside your package and run `sha256sum --ignore-missing -c SHA256SUMS`. Check for an OK result for your file.
 
-Use [taviheim-0.1.23.tar.gz](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.23/taviheim-0.1.23.tar.gz) for the application source. GitHub’s automatic archives contain the distribution repository.
+Use [taviheim-0.1.24.tar.gz](https://github.com/mctest567/taviheim-releases/releases/download/v0.1.24/taviheim-0.1.24.tar.gz) for the application source. GitHub’s automatic archives contain the distribution repository.
 
 ## Licensing and notices
 
