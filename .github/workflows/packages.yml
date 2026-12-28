@@ -43,7 +43,8 @@ jobs:
       - name: Build release files
         run: |
           ./scripts/build-deb.sh
-          cp sources/*.tar.gz outputs/
+          sed -i 's|github.com/mctest567/taviheim</url>|github.com/mctest567/taviheim-releases</url>|' packaging/io.github.mctest567.taviheim.appdata.xml
+          ./scripts/build-source.sh
           mkdir -p "$RUNNER_TEMP/rpmbuild/SOURCES"
           cp outputs/taviheim-0.1.23.tar.gz "$RUNNER_TEMP/rpmbuild/SOURCES/"
           rpmbuild -bb --define "_topdir $RUNNER_TEMP/rpmbuild" packaging/rpm/taviheim.spec
