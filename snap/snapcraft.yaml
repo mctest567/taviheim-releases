@@ -25,3 +25,5 @@ parts:
       install -Dm755 snap/launcher "$CRAFT_PART_INSTALL/bin/taviheim"
       install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/licenses/taviheim/LICENSE"
       install -Dm644 packaging/NOTICE "$CRAFT_PART_INSTALL/share/licenses/taviheim/NOTICE"
+      icon=packaging/icons/hicolor/scalable/apps/io.github.mctest567.taviheim.svg
+      install -Dm644 "$icon" "$CRAFT_PART_INSTALL/$icon"
