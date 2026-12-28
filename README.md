@@ -1,8 +1,17 @@
-# Taviheim releases
+<p align="center"><img src="docs/branding/taviheim.png" width="128" height="128" alt="Taviheim logo"></p>
+<h1 align="center">Taviheim</h1>
+<p align="center"><strong>Unofficial WhatsApp Web App for Linux</strong><br>
+<em>Privacy-conscious. Gaming-friendly. Built for Linux.</em></p>
 
-[Latest downloads](https://github.com/mctest567/taviheim-releases/releases/latest) · [Installation](#installation) · [Report an issue](https://github.com/mctest567/taviheim-releases/issues)
+<p align="center">
+  <a href="https://github.com/mctest567/taviheim-releases/releases/latest"><img alt="Download Taviheim" src="https://img.shields.io/badge/Download-Linux-007860"></a>
+  <a href="https://github.com/mctest567/taviheim-releases/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/mctest567/taviheim-releases?label=version&amp;color=007860"></a>
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img alt="Licence GPL 3.0" src="https://img.shields.io/badge/licence-GPL--3.0-34505b"></a>
+  <a href="https://github.com/mctest567/taviheim-releases#installation"><img alt="Debian, Fedora, Arch, Flatpak, Snap and AppImage" src="https://img.shields.io/badge/Linux-DEB%20%C2%B7%20RPM%20%C2%B7%20Arch%20%C2%B7%20Flatpak%20%C2%B7%20Snap%20%C2%B7%20AppImage-34505b"></a>
+</p>
 
-**A Linux desktop wrapper for running WhatsApp Web.**
+<p align="center"><a href="docs/user-guide.md">User guide</a> · <a href="https://github.com/mctest567/taviheim-releases#installation">Installation</a> · <a href="https://github.com/mctest567/taviheim-releases/issues">Report an issue</a></p>
+
 
 This repository is the public distribution channel for Taviheim. It contains release downloads, checksums, installation guidance, and the corresponding source archive. The release page is the canonical download location; development work remains separate.
 

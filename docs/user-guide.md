@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/taviheim.png" width="72" height="72" alt="Taviheim logo"></p>
+
 # Taviheim user guide
 
 **Version 0.1.24** · [Download packages](https://github.com/mctest567/taviheim-releases/releases/latest) · [Report a problem](https://github.com/mctest567/taviheim-releases/issues)
